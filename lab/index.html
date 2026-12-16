@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Om14LvPYqNlXHJViPQZb8hynQb7GjfGSoIdufavMVu4='; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>课程交付工作台｜Offline Course Evidence Workbench</title><style>:root{color-scheme:light;--paper:#ecefeb;--panel:#fdfef8;--ink:#142a27;--accent:#085546;--muted:#445956;--line:#a9bbb3;--mint:#e3efe7;--ochre:#8a3c21;--blush:#f9e6d9;--bar:#122e2b;--bar-light:#c9e4c9;--serif:"Noto Serif CJK SC","Source Han Serif SC","Songti SC",SimSun,serif;--mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;font:16px/1.55 system-ui,"Noto Sans CJK SC","Microsoft YaHei",sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink)}
+body>header{background:var(--bar);color:#fbfff4;border-bottom:3px solid #88ac93}
+main,.wrap,.foot{width:min(calc(100% - 1.6rem),64rem);margin-inline:auto}
+header .wrap{padding:.65rem 0;display:flex;align-items:center;justify-content:space-between;gap:.4rem}
+header .name{font:700 .93rem/1.35 var(--serif)}
+header .kind,.mono,.tag,.stepnum{font:650 .79rem/1.4 var(--mono);letter-spacing:.035em}
+header .kind{color:var(--bar-light);text-align:right}
+h1,h2,h3,p,dl,dd{margin:0}
+.hero{padding:clamp(1rem,3vw,2.2rem) 0 1rem}
+.eyebrow{font-weight:740;color:var(--accent);font-size:.8rem;margin-bottom:.18rem}
+h1{font:850 clamp(2rem,5.5vw,3.85rem)/1.15 var(--serif);letter-spacing:-.055em;margin-bottom:.5rem}
+.hero p:last-child{color:var(--muted);max-width:43rem;font-size:.96rem}
+h2{font:800 clamp(1.37rem,3.3vw,2.05rem)/1.23 var(--serif);letter-spacing:-.025em;margin-bottom:.24rem}
+h3{font:750 clamp(1rem,2vw,1.18rem)/1.3 var(--serif)}
+a{color:var(--accent);font-weight:730;text-underline-offset:.23em}
+a:focus-visible,input:focus-visible+span,summary:focus-visible{outline:3px solid #287761;outline-offset:4px}
+main{padding-bottom:1.2rem}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:.78rem;box-shadow:0 6px 18px #25433b12}
+.scenarios{padding:.8rem clamp(.75rem,2.5vw,1.3rem);margin:0 0 .75rem;border:0;background:transparent;min-width:0}
+.scenarios legend{padding:0;font-weight:740;color:var(--muted);font-size:.86rem}
+.scen-grid{display:flex;gap:.45rem;flex-wrap:wrap}
+.scen-grid label{position:relative;cursor:pointer}
+.scen-grid input{position:absolute;inline-size:1px;block-size:1px;opacity:0}
+.scen-grid span{display:inline-flex;min-height:2.68rem;align-items:center;padding:.24rem .68rem;border-radius:.52rem;border:1px solid var(--line);background:var(--panel);font-size:.91rem;font-weight:700}
+.scen-grid input:checked + span{background:var(--accent);border-color:var(--accent);color:#fff}
+.scen-grid input:disabled + span{opacity:.66}
+.hero-state{padding:clamp(.85rem,2.8vw,1.35rem);background:var(--mint);border-radius:.7rem .7rem 0 0;border-bottom:1px solid var(--line)}
+.hero-state.failed{background:var(--blush);border-bottom-color:#b39380}
+.tag{display:inline-block;text-transform:uppercase;margin-bottom:.24rem;color:var(--accent)}
+.hero-state.failed .tag{color:var(--ochre)}
+.hero-state p{font-size:.94rem;max-width:52rem;color:var(--muted)}
+.next{margin-top:.6rem;font-size:.88rem;color:var(--ink);font-weight:710}
+.next span{font-weight:520}
+.actions{display:flex;flex-wrap:wrap;gap:.45rem .9rem;margin:.62rem 0 .1rem;font-size:.87rem}
+.cta{display:inline-flex;border:1px solid var(--accent);border-radius:.4rem;padding:.25rem .56rem;align-items:center;min-height:2.25rem;text-decoration:none}
+.receipt{display:flex;align-items:center;min-height:2.25rem}
+.timeline{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;padding:0;list-style:none}
+.timeline li{padding:.78rem clamp(.6rem,2vw,1rem);min-width:0}
+.timeline li+li{border-left:1px solid var(--line)}
+.timeline p{font-size:.87rem;color:var(--muted)}
+.timeline .stepnum{font-size:.76rem;color:var(--accent);margin-bottom:.18rem;display:block}
+.timeline h3{margin-bottom:.24rem}
+.timeline code{font-size:.86em;overflow-wrap:anywhere}
+.workline{display:flex;gap:.45rem;align-items:baseline;flex-wrap:wrap;margin:.65rem 0;color:var(--muted);font-size:.82rem}
+code,pre{font-family:var(--mono)}
+pre{overflow:auto;background:#e1e9e3;color:var(--ink);padding:.5rem .62rem;border-radius:.35rem;font-size:.84rem}
+details{margin:.65rem 0;border-top:1px solid var(--line);padding:.56rem 0 .15rem}
+details summary{color:var(--accent);font-weight:740;cursor:pointer}
+details div,details p{margin-top:.44rem;color:var(--muted);max-width:51rem;font-size:.88rem;overflow-wrap:anywhere}
+.integration{display:grid;grid-template-columns:1fr 1fr;gap:.5rem 1.1rem;margin:.75rem 0 .35rem}
+.integration>div{padding:.55rem .57rem .58rem;border-left:2px solid var(--line);font-size:.84rem;line-height:1.5}
+.integration dt{font-weight:770}
+.integration dd{color:var(--muted)}
+.note,.noscript{font-size:.85rem;color:var(--muted);margin:.5rem 0}
+.foot{border-top:1px solid var(--line);padding:.6rem 0 .88rem;font-size:.77rem;color:var(--muted)}
+[hidden]{display:none!important}
+@media(max-width:43rem){.timeline{grid-template-columns:1fr}.timeline li+li{border-left:0;border-top:1px solid var(--line)}.scenarios{padding-inline:.1rem}}
+@media(max-width:24rem){.integration{grid-template-columns:1fr}.hero{padding-top:1.05rem}.scen-grid span{font-size:.83rem;padding-inline:.5rem}}
+@media print{.scenarios,.actions{display:none}body>header{background:white;color:var(--ink)}header .kind{color:var(--ink)}.card{box-shadow:none}}
+</style></head><body>
+<header><div class="wrap"><span class="name">课程交付工作台</span><span class="kind">ORIGIN　/　离线回放</span></div></header>
+<main>
+<section class="hero" aria-labelledby="workbench-title">
+ <p class="eyebrow">虚构信号课 · 引导案例</p>
+ <h1 id="workbench-title">一节课，可以交了吗？</h1>
+ <p>在同一个工作台看清：数据有没有变、课程复核走完没有、评测证据够不够。先看一条走到本地交付的记录，再看哪里必须停。</p>
+</section>
+<fieldset class="scenarios">
+ <legend>查看实际运行记录，不会修改或批准任务。</legend>
+ <div class="scen-grid">
+  <label><input type="radio" name="scenario" id="select-ready" disabled checked><span>已另存的案例</span></label>
+  <label><input type="radio" name="scenario" id="select-blocked" disabled><span>为何停住</span></label>
+ </div>
+</fieldset>
+<p id="branch-readout" class="workline" role="status">当前列出两条真实合成运行记录。</p>
+<noscript><p class="noscript">脚本未运行，以下同时列出两条记录；课程包仍可下载。只有终端能启动或明确确认工作。</p></noscript>
+<article id="run-ready" class="card scenario" aria-labelledby="title-ready">
+    <header class="hero-state">
+        <p class="tag">本地完成 · 合成回执</p>
+        <h2 id="title-ready">已复核，已另存课程包</h2>
+        <p>五条名册都匹配预先锁定清单。合成演练在终端明确批准；模拟确认中断后，程序核对同一份已写入的文件，才标记已完成。</p>
+        <p class="next">下一步：<span>检查下载的学生课程包。没有替你发送、上传或公开。</span></p>
+        <div class="actions"><a class="cta" download="fictional-course-package.json" href="data:application/json;base64,eyJsZXNzb25zIjpbeyJpZCI6InRpbWUtZ3JpZCIsInRpdGxlIjoi6YeH5qC36K++IDAx77ya5YWI5qCH5Ye65pe26Ze05qC8In0seyJpZCI6InR3by1jbG9ja3MiLCJ0aXRsZSI6IumHh+agt+ivviAwMu+8muS4uuS7gOS5iOS4pOWPqumSn+i/mOacieebuOWQjOivu+aVsCJ9XSwicm9zdGVyIjpbeyJpZCI6IjAwMTIzIiwibmFtZSI6IuS7o+WPt8K36Iqm6IuHIn0seyJpZCI6IkExNyIsIm5hbWUiOiLku6Plj7fCt+axn+efsyJ9LHsiaWQiOiJCMDciLCJuYW1lIjoi5Luj5Y+3wrfmoI7lj7YifSx7ImlkIjoiQzA5IiwibmFtZSI6IuS7o+WPt8K36bG854GvIn0seyJpZCI6IkQxMSIsIm5hbWUiOiLku6Plj7fCt+map+WFiSJ9XSwic2NoZW1hIjoicHJvbWV0aGV1cy5jb3Vyc2UtcGFja2FnZS52MSJ9Cg==">下载合成课程包</a>
+        <a class="receipt" download="origin-example-summary.json" href="data:application/json;base64,eyJhdWRpdCI6eyJibG9ja2VkIjp7ImJvdW5kcyI6WyItMS81IiwiMS81Il0sImZ1bGxfZGVsdGEiOm51bGwsIm1hdGNoZWRfYmFzZWxpbmUiOiIxIiwibWF0Y2hlZF9jYW5kaWRhdGUiOiIyLzMiLCJtYXRjaGVkX2RlbHRhIjoiLTEvMyIsIm5haXZlX2Jhc2VsaW5lIjoiMy81IiwibmFpdmVfY2FuZGlkYXRlIjoiMi8zIiwibmFpdmVfZGVsdGEiOiIxLzE1In0sIm1pc3NpbmdfY2FuZGlkYXRlX3Jvd3MiOlsiQzA5IiwiRDExIl0sInJlYWR5Ijp7ImJvdW5kcyI6WyIyLzUiLCIyLzUiXSwiZnVsbF9kZWx0YSI6IjIvNSIsIm1hdGNoZWRfYmFzZWxpbmUiOiIzLzUiLCJtYXRjaGVkX2NhbmRpZGF0ZSI6IjEiLCJtYXRjaGVkX2RlbHRhIjoiMi81IiwibmFpdmVfYmFzZWxpbmUiOiIzLzUiLCJuYWl2ZV9jYW5kaWRhdGUiOiIxIiwibmFpdmVfZGVsdGEiOiIyLzUifX0sImRhdGEiOiJGSUNUSU9OQUxfT05MWSIsIm5vX3JlbGVhc2Vfd2hpbGVfd2FpdGluZ19vcl9ibG9ja2VkIjp0cnVlLCJwaXBlbGluZV9yZWNlaXB0cyI6eyJibG9ja2VkIjoiYzI5MTBiMDAzZjhmNWQ1ZjJmMDkwYzVhNjQ0YWI4YjZjN2JjOGM4ZDJkMjliMzkyY2NlN2YwYmY3YzhmMTk0MSIsInBsdWdpbiI6ImQyMDRkMWE5Y2M4Mjc0NmI2MmQ1OTRkNGU3NjliNWY5ZjhmM2I3MzhmNzc0ODk0ZDQyNGNkNjQ3NGZmNjY0MTciLCJyZWFkeSI6ImQyMDRkMWE5Y2M4Mjc0NmI2MmQ1OTRkNGU3NjliNWY5ZjhmM2I3MzhmNzc0ODk0ZDQyNGNkNjQ3NGZmNjY0MTciLCJyZXBsYXkiOiJkMjA0ZDFhOWNjODI3NDZiNjJkNTk0ZDRlNzY5YjVmOWY4ZjNiNzM4Zjc3NDg5NGQ0MjRjZDY0NzRmZjY2NDE3In0sInBsdWdpbl9hbmRfcmVwbGF5X2RvX25vdF9leHBvcnQiOnRydWUsInJlbGVhc2VkX3NoYTI1NiI6Ijc2MjAyZjJjODkwMWQyMzhhMDhjNGE4YTJhNjEwNzM0NDUyODUwMzBjOTdmNWEyZjhmYmNkZjk5NjY0ZWU3MDQiLCJzY2hlbWEiOiJvcmlnaW4ucHVibGljLWV4YW1wbGUtc3VtbWFyeS52MSIsInNlZW4iOnsiYmxvY2tlZF92ZXJpZnkiOnsiZWZmZWN0IjoiTk9UX1JFQURZIiwicmVjZWlwdF9zaGEyNTYiOiJjMjkxMGIwMDNmOGY1ZDVmMmYwOTBjNWE2NDRhYjhiNmM3YmM4YzhkMmQyOWIzOTJjY2U3ZjBiZjdjOGYxOTQxIiwic3RhdHVzIjoiVkVSSUZJRUQifSwiZmluYWxfdmVyaWZ5Ijp7ImVmZmVjdCI6IkNPTVBMRVRFRF9MT0NBTCIsInJlY2VpcHRfc2hhMjU2IjoiZDIwNGQxYTljYzgyNzQ2YjYyZDU5NGQ0ZTc2OWI1ZjlmOGYzYjczOGY3NzQ4OTRkNDI0Y2Q2NDc0ZmY2NjQxNyIsInN0YXR1cyI6IlZFUklGSUVEIn0sInJlY29uY2lsZSI6eyJlZmZlY3QiOiJDT01QTEVURURfTE9DQUwiLCJyZWNlaXB0X3NoYTI1NiI6ImQyMDRkMWE5Y2M4Mjc0NmI2MmQ1OTRkNGU3NjliNWY5ZjhmM2I3MzhmNzc0ODk0ZDQyNGNkNjQ3NGZmNjY0MTciLCJzdGF0dXMiOiJWRVJJRklFRCJ9LCJ1bmtub3duX2FmdGVyX3dyaXRlIjp7ImVmZmVjdCI6IkVYUE9SVF9VTktOT1dOIiwicmVjZWlwdF9zaGEyNTYiOiJkMjA0ZDFhOWNjODI3NDZiNjJkNTk0ZDRlNzY5YjVmOWY4ZjNiNzM4Zjc3NDg5NGQ0MjRjZDY0NzRmZjY2NDE3Iiwic3RhdHVzIjoiVkVSSUZJRUQifX19Cg==">下载合成验算凭据</a></div>
+    </header>
+    <ol class="timeline" aria-label="这次运行的三步"><li><span class="stepnum">01 / Darwin · 统一格式</span><h3>5 条规范记录</h3><p>00123 的前导零和文本 03/04 都保真。日期只在规范中间表，不转入学生包。</p></li><li><span class="stepnum">02 / Prometheus · 课程交接</span><h3>内部复核通过</h3><p>实际跑完名册、目录、汇总、复核；四次只是本地合成计量，不是模型调用。</p></li><li><span class="stepnum">03 / Argus · 对齐评测</span><h3>5 / 5 项可比</h3><p>已完整核对，配对差 +40.0 个百分点。这里只评名册文本，不评教学质量。</p></li></ol>
+    </article>
+<article id="run-blocked" class="card scenario" aria-labelledby="title-blocked">
+    <header class="hero-state failed">
+        <p class="tag">暂停导出 · 无学生包</p>
+        <h2 id="title-blocked">少了两条，分数涨了也不能出包</h2>
+        <p>只看现有记录，表面 +6.7 个百分点；比较同三条，实际 -33.3。缺两条时，全量结论未知，批准命令也被拒绝。</p>
+        <p class="next">需要评测复核人：<span>找回漏项或按原协议补评，再锁定这次证据。这份旧回执不会因点按钮而放行。</span></p>
+        <div class="actions"><a class="receipt" download="origin-example-summary.json" href="data:application/json;base64,eyJhdWRpdCI6eyJibG9ja2VkIjp7ImJvdW5kcyI6WyItMS81IiwiMS81Il0sImZ1bGxfZGVsdGEiOm51bGwsIm1hdGNoZWRfYmFzZWxpbmUiOiIxIiwibWF0Y2hlZF9jYW5kaWRhdGUiOiIyLzMiLCJtYXRjaGVkX2RlbHRhIjoiLTEvMyIsIm5haXZlX2Jhc2VsaW5lIjoiMy81IiwibmFpdmVfY2FuZGlkYXRlIjoiMi8zIiwibmFpdmVfZGVsdGEiOiIxLzE1In0sIm1pc3NpbmdfY2FuZGlkYXRlX3Jvd3MiOlsiQzA5IiwiRDExIl0sInJlYWR5Ijp7ImJvdW5kcyI6WyIyLzUiLCIyLzUiXSwiZnVsbF9kZWx0YSI6IjIvNSIsIm1hdGNoZWRfYmFzZWxpbmUiOiIzLzUiLCJtYXRjaGVkX2NhbmRpZGF0ZSI6IjEiLCJtYXRjaGVkX2RlbHRhIjoiMi81IiwibmFpdmVfYmFzZWxpbmUiOiIzLzUiLCJuYWl2ZV9jYW5kaWRhdGUiOiIxIiwibmFpdmVfZGVsdGEiOiIyLzUifX0sImRhdGEiOiJGSUNUSU9OQUxfT05MWSIsIm5vX3JlbGVhc2Vfd2hpbGVfd2FpdGluZ19vcl9ibG9ja2VkIjp0cnVlLCJwaXBlbGluZV9yZWNlaXB0cyI6eyJibG9ja2VkIjoiYzI5MTBiMDAzZjhmNWQ1ZjJmMDkwYzVhNjQ0YWI4YjZjN2JjOGM4ZDJkMjliMzkyY2NlN2YwYmY3YzhmMTk0MSIsInBsdWdpbiI6ImQyMDRkMWE5Y2M4Mjc0NmI2MmQ1OTRkNGU3NjliNWY5ZjhmM2I3MzhmNzc0ODk0ZDQyNGNkNjQ3NGZmNjY0MTciLCJyZWFkeSI6ImQyMDRkMWE5Y2M4Mjc0NmI2MmQ1OTRkNGU3NjliNWY5ZjhmM2I3MzhmNzc0ODk0ZDQyNGNkNjQ3NGZmNjY0MTciLCJyZXBsYXkiOiJkMjA0ZDFhOWNjODI3NDZiNjJkNTk0ZDRlNzY5YjVmOWY4ZjNiNzM4Zjc3NDg5NGQ0MjRjZDY0NzRmZjY2NDE3In0sInBsdWdpbl9hbmRfcmVwbGF5X2RvX25vdF9leHBvcnQiOnRydWUsInJlbGVhc2VkX3NoYTI1NiI6Ijc2MjAyZjJjODkwMWQyMzhhMDhjNGE4YTJhNjEwNzM0NDUyODUwMzBjOTdmNWEyZjhmYmNkZjk5NjY0ZWU3MDQiLCJzY2hlbWEiOiJvcmlnaW4ucHVibGljLWV4YW1wbGUtc3VtbWFyeS52MSIsInNlZW4iOnsiYmxvY2tlZF92ZXJpZnkiOnsiZWZmZWN0IjoiTk9UX1JFQURZIiwicmVjZWlwdF9zaGEyNTYiOiJjMjkxMGIwMDNmOGY1ZDVmMmYwOTBjNWE2NDRhYjhiNmM3YmM4YzhkMmQyOWIzOTJjY2U3ZjBiZjdjOGYxOTQxIiwic3RhdHVzIjoiVkVSSUZJRUQifSwiZmluYWxfdmVyaWZ5Ijp7ImVmZmVjdCI6IkNPTVBMRVRFRF9MT0NBTCIsInJlY2VpcHRfc2hhMjU2IjoiZDIwNGQxYTljYzgyNzQ2YjYyZDU5NGQ0ZTc2OWI1ZjlmOGYzYjczOGY3NzQ4OTRkNDI0Y2Q2NDc0ZmY2NjQxNyIsInN0YXR1cyI6IlZFUklGSUVEIn0sInJlY29uY2lsZSI6eyJlZmZlY3QiOiJDT01QTEVURURfTE9DQUwiLCJyZWNlaXB0X3NoYTI1NiI6ImQyMDRkMWE5Y2M4Mjc0NmI2MmQ1OTRkNGU3NjliNWY5ZjhmM2I3MzhmNzc0ODk0ZDQyNGNkNjQ3NGZmNjY0MTciLCJzdGF0dXMiOiJWRVJJRklFRCJ9LCJ1bmtub3duX2FmdGVyX3dyaXRlIjp7ImVmZmVjdCI6IkVYUE9SVF9VTktOT1dOIiwicmVjZWlwdF9zaGEyNTYiOiJkMjA0ZDFhOWNjODI3NDZiNjJkNTk0ZDRlNzY5YjVmOWY4ZjNiNzM4Zjc3NDg5NGQ0MjRjZDY0NzRmZjY2NDE3Iiwic3RhdHVzIjoiVkVSSUZJRUQifX19Cg==">下载两条运行的合成验算凭据</a></div>
+    </header>
+    <ol class="timeline" aria-label="这次运行的三步"><li><span class="stepnum">01 / Darwin · 统一格式</span><h3>3 条规范记录</h3><p>00123 的前导零和文本 03/04 都保真。日期只在规范中间表，不转入学生包。</p></li><li><span class="stepnum">02 / Prometheus · 课程交接</span><h3>只生成了私下草稿</h3><p>三条内部交接通过只表示本地草稿和给定输入一致，不是五条都合格。</p></li><li><span class="stepnum">03 / Argus · 对齐评测</span><h3>3 / 5 项可比 · 停止</h3><p>C09、D11 缺少候选评分。全量差可在 −20 至 +20 个百分点之间，不能宣称改进。</p></li></ol>
+    </article>
+<p class="note">这些是程序处理原创合成输入得到的回执，不是教师审阅证明、不是真人课程测试，也不意味着有代理正在运行。</p>
+<details><summary>用这个项目的源文件复跑</summary>
+  <div>在解包根目录用 Python 3.12 或 3.13，把运行目录放在项目之外。两个示例都会走完整的本地检查；这条命令只使用随包虚构数据。</div>
+  <pre><code>python -B examples/demo.py --providers ../ORIGIN_PROVIDERS ../OriginDemo</code></pre>
+  <p>真正开始新任务、校验旧回执、迁移或明确同意本地另存，按包内中文快启操作。页面的切换不改变工作台、不启动网络、没有外部发布动作。</p>
+</details>
+<details><summary>真实接入的有哪三个？</summary>
+ <dl class="integration">
+   <div><dt>已调用：Darwin</dt><dd>固定 CSV 文本字段映射；不是完整能力优化模块。</dd></div>
+   <div><dt>已调用：Prometheus</dt><dd>固定课程交接、记录复核；不是通用的多代理调度。</dd></div>
+   <div><dt>已调用：Argus</dt><dd>检查评分范围和缺项；未接真实模型或评测平台。</dd></div>
+   <div><dt>其余九个子项目独立</dt><dd>本流程未运行、未调用它们的接口，也不将前次交付当作本次证据。Origin 是调用上述三个的统一入口，不是第四个专业步骤。</dd></div>
+ </dl>
+</details>
+</main><footer class="foot">Offline Course Evidence Workbench · 0.1.0rc1 · 本地可信目录 · 非对外发布</footer>
+<script>(() => {
+  'use strict';
+  const pairs = ['ready','blocked'];
+  function show(branch) {
+    for (const id of pairs) {
+      const pane = document.getElementById('run-' + id);
+      if (pane) pane.hidden = id !== branch;
+    }
+    const readout = document.getElementById('branch-readout');
+    if (readout) readout.textContent = branch === 'ready' ? '正回看：已复核并本地另存。' : '正回看：评测缺项，停止导出。';
+  }
+  for (const id of pairs) {
+    const button = document.getElementById('select-' + id);
+    if (!button) continue;
+    button.disabled = false;
+    button.addEventListener('change', () => { if (button.checked) show(id); });
+  }
+  show('ready');
+})();
+</script></body></html>
